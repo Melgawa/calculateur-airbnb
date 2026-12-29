@@ -108,6 +108,7 @@
     <div class="result-line"><span>Airbnb prélève (<span id="r-feeRateDisp">—</span>)</span><span class="val" id="r-fee">−—</span></div>
     <div class="result-line" id="r-vatLine" style="display:none"><span class="muted">dont TVA sur la commission</span><span class="muted" id="r-vatAmount">—</span></div>
     <div class="result-line total"><span>Vous touchez net</span><span class="val" id="r-net">—</span></div>
+    <div class="result-line"><span class="muted">dont, hors ménage</span><span class="muted" id="r-netNoClean">—</span></div>
     <hr class="divider">
     <div class="result-line"><span class="muted">Vs. prix plein net</span><span class="muted" id="r-diff">—</span></div>
   </div>
@@ -142,6 +143,9 @@ function compute(){
   const fullNet=fullSubtotal-fullFee;
   const diff=net-fullNet;
 
+  const cleaningAfterDiscount=cleaning*(1-specialPct/100);
+  const netNoClean=net-cleaningAfterDiscount*(1-feeRate/100);
+
   $('r-full').textContent=fmt(fullSubtotal);
   $('r-specialpct').textContent='−'+specialPct+'%';
   $('r-afterSpecial').textContent=fmt(afterSpecial);
@@ -151,6 +155,7 @@ function compute(){
   $('r-vatLine').style.display=vatOn?'flex':'none';
   $('r-vatAmount').textContent=fmt(vatAmount);
   $('r-net').textContent=fmt(net);
+  $('r-netNoClean').textContent=fmt(netNoClean);
   $('r-diff').textContent=fmtSigned(diff)+' par rapport au plein tarif';
 }
 
