@@ -143,8 +143,7 @@ function compute(){
   const fullNet=fullSubtotal-fullFee;
   const diff=net-fullNet;
 
-  const cleaningAfterDiscount=cleaning*(1-specialPct/100);
-  const netNoClean=net-cleaningAfterDiscount*(1-feeRate/100);
+  const netNoClean=net-cleaning;
 
   $('r-full').textContent=fmt(fullSubtotal);
   $('r-specialpct').textContent='−'+specialPct+'%';
